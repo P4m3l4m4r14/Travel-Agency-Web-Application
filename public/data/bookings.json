@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "reference": "TRV-A7K2P9",
+    "packageId": 2,
+    "packageTitle": "Santorini Sunset Escape",
+    "departureDate": "2027-05-14",
+    "travellers": 2,
+    "pricePerPerson": 1290,
+    "totalPrice": 2580,
+    "customer": {
+      "firstName": "Emma",
+      "lastName": "Martin",
+      "email": "emma.martin@example.com",
+      "phone": "+33 6 12 34 56 78"
+    },
+    "specialRequests": "Honeymoon trip, a room with a sea view if possible.",
+    "status": "Confirmed",
+    "createdAt": "2026-11-02T10:15:00.000Z",
+    "updatedAt": "2026-11-03T08:40:00.000Z"
+  },
+  {
+    "id": 2,
+    "reference": "TRV-Q4M8X1",
+    "packageId": 4,
+    "packageTitle": "Tokyo City Lights",
+    "departureDate": "2027-04-02",
+    "travellers": 3,
+    "pricePerPerson": 1890,
+    "totalPrice": 5670,
+    "customer": {
+      "firstName": "Lucas",
+      "lastName": "Bernard",
+      "email": "lucas.bernard@example.com",
+      "phone": "+33 7 98 76 54 32"
+    },
+    "specialRequests": "",
+    "status": "Pending",
+    "createdAt": "2026-11-20T16:05:00.000Z",
+    "updatedAt": "2026-11-20T16:05:00.000Z"
+  },
+  {
+    "id": 3,
+    "reference": "TRV-Z3T6W5",
+    "packageId": 1,
+    "packageTitle": "Romantic Paris Getaway",
+    "departureDate": "2027-02-12",
+    "travellers": 2,
+    "pricePerPerson": 890,
+    "totalPrice": 1780,
+    "customer": {
+      "firstName": "Sofia",
+      "lastName": "Rossi",
+      "email": "sofia.rossi@example.com",
+      "phone": "+39 345 123 4567"
+    },
+    "specialRequests": "Vegetarian meals.",
+    "status": "Cancelled",
+    "createdAt": "2026-10-28T09:30:00.000Z",
+    "updatedAt": "2026-11-05T14:12:00.000Z"
+  }
+]

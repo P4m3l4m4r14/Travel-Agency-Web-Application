@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3d63"/>
+      <stop offset="1" stop-color="#f3a683"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="560" cy="300" r="70" fill="#f8d49a"/>
+  <path d="M0 360 L180 230 L320 340 L470 210 L640 350 L800 260 L800 500 L0 500 Z" fill="#12263f" opacity="0.85"/>
+  <path d="M0 420 L220 330 L420 410 L620 330 L800 400 L800 500 L0 500 Z" fill="#0b1a2c"/>
+  <text x="400" y="110" font-family="Arial, sans-serif" font-size="34" fill="#ffffff" text-anchor="middle">Horizon Travel</text>
+</svg>
