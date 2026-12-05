@@ -1,22 +1,16 @@
-// =============================================================
-// main.js — entry point of the application
-// 1. Imports the global CSS
-// 2. Creates the Vue application with the root component App.vue
-// 3. Registers the router
-// 4. Loads the initial data, then mounts the app on <div id="app">
-// =============================================================
-
 import { createApp } from "vue";
 import App from "./App.vue";
-import router from "./router/index.js";
-import { initializeData } from "./services/dataInitializer.js";
+import initialData from "./initialData.js";
 import "./assets/main.css";
 
-const app = createApp(App);
+// First visit: the initial data is saved in localStorage.
+// localStorage only stores text, so the arrays are converted with JSON.stringify().
+if (localStorage.getItem("travelPackages") === null) {
+  localStorage.setItem("travelPackages", JSON.stringify(initialData.packages));
+}
 
-app.use(router);
+if (localStorage.getItem("travelBookings") === null) {
+  localStorage.setItem("travelBookings", JSON.stringify(initialData.bookings));
+}
 
-// The data must be ready before the first page is displayed
-initializeData().then(() => {
-  app.mount("#app");
-});
+createApp(App).mount("#app");

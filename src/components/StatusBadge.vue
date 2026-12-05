@@ -4,7 +4,6 @@
 
 <script>
 export default {
-  name: "StatusBadge",
   props: {
     status: {
       type: String,
@@ -12,9 +11,14 @@ export default {
     }
   },
   computed: {
-    // "Pending" -> "status-pending"
     statusClass() {
-      return "status-" + this.status.toLowerCase();
+      if (this.status === "Confirmed") {
+        return "status-confirmed";
+      } else if (this.status === "Cancelled") {
+        return "status-cancelled";
+      } else {
+        return "status-pending";
+      }
     }
   }
 };

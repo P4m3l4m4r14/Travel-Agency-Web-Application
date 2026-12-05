@@ -1,37 +1,32 @@
 <template>
   <header class="site-header">
     <div class="container header-inner">
-      <router-link to="/" class="logo" @click="closeMenu">
+      <button type="button" class="logo" @click="goTo('home')">
         <span class="logo-icon">H</span>
         <span class="logo-text">Horizon<strong>Travel</strong></span>
-      </router-link>
+      </button>
 
-      <!-- Button visible only on small screens -->
-      <button
-        class="menu-toggle"
-        type="button"
-        :aria-expanded="isMenuOpen"
-        aria-label="Open the navigation menu"
-        @click="isMenuOpen = !isMenuOpen"
-      >
+      <!-- Menu button, only visible on small screens -->
+      <button type="button" class="menu-toggle" @click="isMenuOpen = !isMenuOpen">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
       <nav class="main-nav" :class="{ open: isMenuOpen }">
-        <router-link
-          v-for="link in navigationLinks"
-          :key="link.path"
-          :to="link.path"
+        <button
+          v-for="link in links"
+          :key="link.page"
+          type="button"
           class="nav-link"
-          @click="closeMenu"
+          :class="{ active: currentPage === link.page }"
+          @click="goTo(link.page)"
         >
           {{ link.label }}
-        </router-link>
-        <router-link to="/packages" class="btn btn-primary btn-small nav-cta" @click="closeMenu">
+        </button>
+        <button type="button" class="btn btn-primary btn-small nav-cta" @click="goTo('packages')">
           Book a trip
-        </router-link>
+        </button>
       </nav>
     </div>
   </header>
@@ -39,21 +34,29 @@
 
 <script>
 export default {
-  name: "AppHeader",
+  props: {
+    currentPage: {
+      type: String,
+      required: true
+    }
+  },
+  emits: ["navigate"],
   data() {
     return {
       isMenuOpen: false,
-      navigationLinks: [
-        { path: "/", label: "Home" },
-        { path: "/packages", label: "Packages" },
-        { path: "/my-bookings", label: "My Bookings" },
-        { path: "/admin", label: "Admin" }
+      links: [
+        { page: "home", label: "Home" },
+        { page: "packages", label: "Packages" },
+        { page: "my-bookings", label: "My Bookings" },
+        { page: "admin", label: "Admin" }
       ]
     };
   },
   methods: {
-    closeMenu() {
+    // Closes the mobile menu and asks App.vue to change the page
+    goTo(pageName) {
       this.isMenuOpen = false;
+      this.$emit("navigate", pageName);
     }
   }
 };
@@ -76,10 +79,17 @@ export default {
   height: 72px;
 }
 
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
+  border: none;
+  background: none;
 }
 
 .logo-icon {
@@ -113,7 +123,9 @@ export default {
 
 .nav-link {
   padding: 8px 14px;
+  border: none;
   border-radius: 8px;
+  background: none;
   font-weight: 600;
   font-size: 0.95rem;
   color: #334155;
@@ -124,8 +136,7 @@ export default {
   color: #12263f;
 }
 
-/* Class added automatically by Vue Router on the current page link */
-.nav-link.router-link-exact-active {
+.nav-link.active {
   color: #e8604c;
   background-color: #fdf0ed;
 }
@@ -140,7 +151,6 @@ export default {
   gap: 5px;
   background: none;
   border: none;
-  cursor: pointer;
   padding: 8px;
 }
 
@@ -173,6 +183,10 @@ export default {
 
   .main-nav.open {
     display: flex;
+  }
+
+  .nav-link {
+    text-align: left;
   }
 
   .nav-cta {

@@ -12,20 +12,16 @@
       <section>
         <h4>Explore</h4>
         <ul>
-          <li><router-link to="/packages">All packages</router-link></li>
-          <li v-for="category in categories" :key="category">
-            <router-link :to="{ name: 'packages', query: { category: category } }">
-              {{ category }} trips
-            </router-link>
-          </li>
+          <li><button type="button" @click="goTo('home')">Home</button></li>
+          <li><button type="button" @click="goTo('packages')">All packages</button></li>
         </ul>
       </section>
 
       <section>
         <h4>Customers</h4>
         <ul>
-          <li><router-link to="/my-bookings">Manage my booking</router-link></li>
-          <li><router-link to="/admin">Agency portal</router-link></li>
+          <li><button type="button" @click="goTo('my-bookings')">Manage my booking</button></li>
+          <li><button type="button" @click="goTo('admin')">Agency portal</button></li>
         </ul>
       </section>
 
@@ -40,21 +36,18 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; {{ currentYear }} Horizon Travel — Web Programming project (EFREI)</p>
+      <p>&copy; 2026 Horizon Travel — Web Programming project (EFREI)</p>
     </div>
   </footer>
 </template>
 
 <script>
-import { getCategories } from "../services/packageService.js";
-
 export default {
-  name: "AppFooter",
-  data() {
-    return {
-      categories: getCategories(),
-      currentYear: new Date().getFullYear()
-    };
+  emits: ["navigate"],
+  methods: {
+    goTo(pageName) {
+      this.$emit("navigate", pageName);
+    }
   }
 };
 </script>
@@ -106,11 +99,17 @@ li {
   font-size: 0.92rem;
 }
 
-a {
+li button {
+  border: none;
+  background: none;
+  padding: 0;
   color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
 }
 
-a:hover {
+li button:hover {
   color: #ffffff;
 }
 

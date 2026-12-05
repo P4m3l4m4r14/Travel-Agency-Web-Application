@@ -1,67 +1,57 @@
 <template>
   <article class="package-card">
-    <router-link :to="{ name: 'package-detail', params: { id: travelPackage.id } }" class="card-image">
-      <img :src="travelPackage.image" :alt="travelPackage.title" loading="lazy" @error="useFallbackImage">
+    <div class="card-image">
+      <img :src="travelPackage.image" :alt="travelPackage.title">
       <span class="category-tag">{{ travelPackage.category }}</span>
       <span v-if="travelPackage.featured" class="featured-tag">Featured</span>
-    </router-link>
+    </div>
 
     <div class="card-body">
       <p class="card-location">{{ travelPackage.destination }}, {{ travelPackage.country }}</p>
-      <h3 class="card-title">
-        <router-link :to="{ name: 'package-detail', params: { id: travelPackage.id } }">
-          {{ travelPackage.title }}
-        </router-link>
-      </h3>
-      <p class="card-description">{{ travelPackage.shortDescription }}</p>
+      <h3 class="card-title">{{ travelPackage.title }}</h3>
+      <p class="card-description">{{ travelPackage.description }}</p>
 
       <ul class="card-facts">
         <li>{{ travelPackage.durationDays }} days</li>
-        <li v-if="seatsLeftText" :class="{ 'few-seats': travelPackage.seatsAvailable <= 5 }">
-          {{ seatsLeftText }}
-        </li>
+        <li :class="{ 'few-seats': travelPackage.seatsAvailable <= 5 }">{{ seatsText }}</li>
       </ul>
     </div>
 
     <div class="card-footer">
       <p class="card-price">
         <span>From</span>
-        <strong>{{ formatPrice(travelPackage.price) }}</strong>
+        <strong>€{{ travelPackage.price }}</strong>
         <span>/ person</span>
       </p>
-      <router-link :to="{ name: 'package-detail', params: { id: travelPackage.id } }" class="btn btn-outline btn-small">
-        View details
-      </router-link>
+      <button type="button" class="btn btn-outline btn-small" @click="viewDetails">View details</button>
     </div>
   </article>
 </template>
 
 <script>
-import { formatPrice, useFallbackImage } from "../utils/formatters.js";
-
 export default {
-  name: "PackageCard",
   props: {
     travelPackage: {
       type: Object,
       required: true
     }
   },
+  emits: ["view"],
   computed: {
-    seatsLeftText() {
-      const seats = this.travelPackage.seatsAvailable;
-      if (seats === 0) {
+    seatsText() {
+      if (this.travelPackage.seatsAvailable === 0) {
         return "Sold out";
+      } else if (this.travelPackage.seatsAvailable <= 5) {
+        return "Only " + this.travelPackage.seatsAvailable + " seats left";
+      } else {
+        return this.travelPackage.seatsAvailable + " seats available";
       }
-      if (seats <= 5) {
-        return "Only " + seats + " seats left";
-      }
-      return seats + " seats available";
     }
   },
   methods: {
-    formatPrice,
-    useFallbackImage
+    viewDetails() {
+      this.$emit("view", this.travelPackage.id);
+    }
   }
 };
 </script>
@@ -86,7 +76,6 @@ export default {
 
 .card-image {
   position: relative;
-  display: block;
   height: 210px;
   overflow: hidden;
   background-color: #1d3d63;
@@ -143,9 +132,12 @@ export default {
   margin: 4px 0 8px;
 }
 
+/* The description is cut after 3 lines on the card */
 .card-description {
   color: #64748b;
   font-size: 0.92rem;
+  height: 4.4em;
+  overflow: hidden;
 }
 
 .card-facts {

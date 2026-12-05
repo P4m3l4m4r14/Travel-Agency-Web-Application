@@ -391,11 +391,6 @@ tbody tr:hover {
   }
 }
 
-/* Title placed in the header slot of BaseModal */
-.modal-title {
-  font-size: 1.25rem;
-}
-
 /* ---------- Grid of package cards (home + packages pages) ---------- */
 
 .package-grid {
@@ -417,6 +412,18 @@ tbody tr:hover {
 
 @media (max-width: 640px) {
   .grid-item {
+    width: 100%;
+  }
+}
+
+/* Packages page: two cards per row next to the filters
+   (written here because the cards are inside the PackageList component) */
+.results .grid-item {
+  width: 50%;
+}
+
+@media (max-width: 640px) {
+  .results .grid-item {
     width: 100%;
   }
 }
