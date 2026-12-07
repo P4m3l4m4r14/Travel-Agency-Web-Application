@@ -36,7 +36,7 @@
         <div v-if="successMessage !== ''" class="alert alert-success">{{ successMessage }}</div>
 
         <div class="panel">
-          <BookingSummary :booking="booking" />
+          <BookingSummary :booking="booking" /> <!--Component -->
 
           <div v-if="!isEditing" class="buttons">
             <button v-if="canModify" type="button" class="btn btn-secondary" @click="startEditing">Modify booking</button>
